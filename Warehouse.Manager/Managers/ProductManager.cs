@@ -99,6 +99,7 @@ namespace Warehouse.Manager.Managers
             existingProduct.Description = product.Description;
             existingProduct.Price = product.Price;
             existingProduct.Category = product.Category;
+            existingProduct.CurrentStockCount = product.CurrentStockCount;
 
 
             _productRepository.UpdateProduct(existingProduct);

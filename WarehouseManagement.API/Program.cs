@@ -32,6 +32,10 @@ builder.Services.AddAutoMapper(typeof(Program));
 builder.Services.AddScoped<ProductPipeline>();
 builder.Services.AddScoped<IProductPipelineStep, NameFilterStep>();
 builder.Services.AddScoped<IProductPipelineStep, PriceFilterStep>();
+
+builder.Services.AddScoped<IStockMovementRepository, StockMovementRepository>();
+builder.Services.AddScoped<IStockMovementManager, StockMovementManager>();
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

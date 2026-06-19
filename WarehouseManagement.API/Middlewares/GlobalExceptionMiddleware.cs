@@ -39,8 +39,10 @@ namespace WarehouseManagement.API.Middlewares
             return exception switch
             {
                 ProductNotFoundException => (int)HttpStatusCode.NotFound,
+                StockMovementNotFoundException => (int)HttpStatusCode.NotFound,
                 UnauthorizedAccessException => (int)HttpStatusCode.Forbidden,
                 ArgumentException => (int)HttpStatusCode.BadRequest,
+                InvalidOperationException => (int)HttpStatusCode.BadRequest,
                 _ => (int)HttpStatusCode.InternalServerError
             };
         }
